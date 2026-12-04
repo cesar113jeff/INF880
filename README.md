@@ -22,6 +22,10 @@ Auditoria_krayin/
     └── informe_final/                   # PDF: Informe Final
 ```
 
+## Software auditado
+
+`Software_Auditado/` centraliza la información de Krayin CRM (documentación oficial, arquitectura, módulos, seguridad, base de datos y evidencias). Fuente: https://devdocs.krayincrm.com/
+
 ## Convenciones
 
 - Los **PDF** son documentos de entrada/entregable (guía, base, informe final). Colocar el archivo PDF dentro de la carpeta indicada.
