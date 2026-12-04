@@ -26,6 +26,7 @@ Auditoria_krayin/
 
 - Los **PDF** son documentos de entrada/entregable (guía, base, informe final). Colocar el archivo PDF dentro de la carpeta indicada.
 - Las **Tarea** son los trabajos a desarrollar; cada carpeta contiene un `README.md` con el objetivo y el espacio para los entregables.
+- Cada actividad incluye `documentacion_typst/` con `config/`, `capitulos/`, `assets/imagenes/` y `typst-skills/` para redactar su entregable en Typst.
 - El repositorio se versiona en Git con rama principal `main` y remoto `origin`.
 
 ## Remoto
