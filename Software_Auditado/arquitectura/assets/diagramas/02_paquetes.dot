@@ -1,0 +1,69 @@
+digraph paquetes {
+  rankdir=LR;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fillcolor="#F4F6F7"];
+
+  subgraph cluster_nucleo {
+    label="Núcleo / infraestructura";
+    color="#7D8CA3";
+    core [label="Core\n(config global)", fillcolor="#D6EAF8"];
+    admin [label="Admin\n(layout, dashboard, UI actividad)", fillcolor="#D6EAF8"];
+    attr [label="Attribute\n(campos personalizados)", fillcolor="#D6EAF8"];
+    dg [label="DataGrid", fillcolor="#D6EAF8"];
+    inst [label="Installer", fillcolor="#D6EAF8"];
+  }
+
+  subgraph cluster_negocio {
+    label="Dominio de negocio";
+    color="#5B8DB8";
+    lead [label="Lead"];
+    contact [label="Contact\n(Person / Organization)"];
+    quote [label="Quote"];
+    product [label="Product"];
+    activity [label="Activity\n(datos)"];
+    email [label="Email + EmailTemplate"];
+    tag [label="Tag"];
+    wh [label="Warehouse"];
+  }
+
+  subgraph cluster_seguridad {
+    label="Usuarios y acceso";
+    color="#5B8DB8";
+    user [label="User\n(cuentas, roles, grupos)"];
+  }
+
+  subgraph cluster_automatizacion {
+    label="Automatización y canales";
+    color="#5B8DB8";
+    auto [label="Automation\n(workflows + webhooks)"];
+    mkt [label="Marketing\n(eventos + campañas)"];
+    wf [label="WebForm\n(formularios embebibles)"];
+    dt [label="DataTransfer\n(CSV/XLSX por colas)"];
+  }
+
+  subgraph cluster_extensiones {
+    label="Extensiones (paquetes separados)";
+    color="#B9770E";
+    api [label="krayin/rest-api\n(Sanctum + Swagger)", fillcolor="#FCF3CF"];
+    ext [label="SaaS, WhatsApp, VoIP, Google...", fillcolor="#FCF3CF"];
+  }
+
+  admin -> lead;
+  admin -> contact;
+  admin -> quote;
+  lead -> contact;
+  lead -> product;
+  quote -> product;
+  activity -> lead;
+  user -> admin;
+  attr -> lead;
+  dg -> admin;
+  core -> admin;
+  inst -> core;
+  auto -> lead;
+  mkt -> email;
+  wf -> lead;
+  dt -> lead;
+  api -> lead;
+  ext -> admin;
+}

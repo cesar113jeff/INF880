@@ -1,0 +1,41 @@
+digraph superficie {
+  rankdir=LR;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fillcolor="#FDEBD0"];
+
+  subgraph cluster_entradas {
+    label="Puntos de entrada";
+    color="#B9770E";
+    admin [label="/admin/login"];
+    api [label="/api/admin/*\nSwagger /documentation"];
+    webform [label="WebForm embebible\n(subida de archivos)"];
+    import [label="CSV / XLSX\n(colas)"];
+    mail [label="Correo entrante\nIMAP / parseo"];
+    upload [label="Atributos Image/File\nstorage/"];
+    hooks [label="Webhooks / extensiones"];
+  }
+
+  subgraph cluster_controles {
+    label="Controles documentados";
+    color="#5B8DB8";
+    c1 [label="ACL por roles + bouncer()", fillcolor="#D6EAF8"];
+    c2 [label="Sanctum Bearer + login/logout", fillcolor="#D6EAF8"];
+    c3 [label="HTTPS, whitelist IP, 2FA", fillcolor="#D6EAF8"];
+    c4 [label="Validación por fila y colas", fillcolor="#D6EAF8"];
+    c5 [label="svg-sanitize", fillcolor="#D6EAF8"];
+    c6 [label="Desactivar PHP en storage/ + WAF", fillcolor="#D6EAF8"];
+    c7 [label="Cabeceras HSTS / CSP / X-Frame", fillcolor="#D6EAF8"];
+    c8 [label="Logs centralizados y alertas", fillcolor="#D6EAF8"];
+  }
+
+  admin -> c1;
+  admin -> c3;
+  api -> c2;
+  api -> c7;
+  webform -> c5;
+  webform -> c6;
+  import -> c4;
+  mail -> c4;
+  upload -> c6;
+  hooks -> c8;
+}

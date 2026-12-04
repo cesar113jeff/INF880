@@ -1,0 +1,21 @@
+digraph escritura {
+  rankdir=TB;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#F4F6F7"];
+
+  in [label="Petición (UI o API REST)", fillcolor="#D6EAF8"];
+  auth [label="Autenticación\nsesión admin o Bearer Sanctum", fillcolor="#FCF3CF"];
+  acl [label="Autorización\nbouncer()->hasPermission()", fillcolor="#FCF3CF"];
+  val [label="Form Request\nvalidación / saneamiento"];
+  before [label="Evento <entidad>.<accion>.before\n(payload: array de entrada)", fillcolor="#D5F5E3"];
+  repo [label="Repository (Prettus)\ncreate / update / delete"];
+  eloq [label="Eloquent + modelo\n(resuelto por contrato Concord)"];
+  after [label="Evento <entidad>.<accion>.after\n(payload: modelo persistido)", fillcolor="#D5F5E3"];
+  listeners [label="Listeners\ncorreo, Slack, sincronización, webhooks"];
+  db [label="Base de datos", fillcolor="#EAF2F8"];
+  resp [label="Respuesta HTML o JSON (API Resources + paginación)"];
+
+  in -> auth -> acl -> val -> before -> repo -> eloq -> db -> after;
+  after -> listeners;
+  after -> resp;
+}

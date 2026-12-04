@@ -1,0 +1,41 @@
+digraph capas {
+  rankdir=TB;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#EAF2F8"];
+
+  subgraph cluster_cliente {
+    label="Cliente";
+    color="#5B8DB8";
+    n1 [label="Navegador / admin\n(Blade Components + Vue.js + Tailwind)"];
+    n2 [label="Cliente API / Swagger UI\n(Bearer token Sanctum)"];
+  }
+
+  subgraph cluster_app {
+    label="Aplicación Laravel (packages/Webkul/*)";
+    color="#7D8CA3";
+    c1 [label="Rutas + middleware\nACL: bouncer()->hasPermission()"];
+    c2 [label="Controladores\nForm Requests (validación)"];
+    c3 [label="Servicios / eventos\n<entidad>.<accion>.before / after"];
+    c4 [label="Repositorios\nWebkul\\Core\\Eloquent\\Repository\n(Prettus L5)"];
+    c5 [label="DataGrid\n(columnas, filtros, orden, paginación)"];
+  }
+
+  subgraph cluster_datos {
+    label="Datos";
+    color="#5B8DB8";
+    d1 [label="Eloquent ORM\n(modelos + contratos Concord)"];
+    d2 [label="MySQL 8.0.32+ / MariaDB 11.4 LTS+\nutf8mb4_unicode_ci"];
+    d3 [label="Atributos personalizados\n(registros Attribute, sin migraciones)"];
+  }
+
+  n1 -> c1;
+  n2 -> c1;
+  c1 -> c2;
+  c2 -> c3;
+  c2 -> c5;
+  c3 -> c4;
+  c5 -> c4;
+  c4 -> d1;
+  d1 -> d2;
+  d3 -> d1;
+}

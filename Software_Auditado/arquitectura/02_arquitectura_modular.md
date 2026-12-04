@@ -1,5 +1,7 @@
 # 02. Arquitectura modular
 
+> Diagrama relacionado (elaboración propia): [relaciones entre paquetes](assets/diagramas/02_paquetes.svg).
+
 Fuente: *Architecture Overview* y *Packages* (DevDocs 2.2), `composer.json` del repositorio.
 
 ## Principios declarados

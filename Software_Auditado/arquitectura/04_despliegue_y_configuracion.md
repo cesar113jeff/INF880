@@ -1,5 +1,7 @@
 # 04. Despliegue y configuración
 
+> Diagrama relacionado (elaboración propia): [despliegue](assets/diagramas/03_despliegue.svg). Recurso oficial: [captura del panel de administración](assets/imagenes/oficiales/dashboard.png).
+
 Fuente: *Installation* y *Requirements* (DevDocs 2.2), README del repositorio, *Best Security Practices*.
 
 ## 4.1 Modelo de despliegue

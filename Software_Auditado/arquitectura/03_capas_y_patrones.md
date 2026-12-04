@@ -1,5 +1,7 @@
 # 03. Capas, patrones y mecanismos transversales
 
+> Diagramas relacionados (elaboración propia): [capas y patrones](assets/diagramas/01_capas_y_patrones.svg) · [flujo de escritura](assets/diagramas/04_flujo_escritura.svg).
+
 Fuente: *Architecture Overview*, *Repository*, *DataGrid*, *Blade Components*, *Events Listeners*, *Access Control List*, *Custom Attributes* y *Explore the REST API* (DevDocs 2.2).
 
 ## 3.1 Capa de acceso a datos

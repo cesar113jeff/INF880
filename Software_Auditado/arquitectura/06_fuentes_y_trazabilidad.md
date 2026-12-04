@@ -21,6 +21,11 @@ Fecha de consulta: **2026-12-04**. Versión de documentación consultada: **2.2*
 | F-13 | Custom Attributes | https://devdocs.krayincrm.com/2.2/custom-attributes/custom-attribute.html | Tipos de campo, validaciones, grupos de atributos |
 | F-14 | Getting Started (paquetes) | https://devdocs.krayincrm.com/2.2/packages/create-package.html | Estructura de paquete, generator, providers |
 | F-15 | README del repositorio | https://raw.githubusercontent.com/krayin/laravel-crm/master/README.md | Requisitos (versión anterior), credenciales por defecto, licencia |
+| F-16 | Repository | https://devdocs.krayincrm.com/2.2/packages/store-data-through-repositories.html | Repositorios Prettus, contratos Concord, métodos comunes |
+| F-17 | DataGrid | https://devdocs.krayincrm.com/2.2/packages/datagrid.html | Columnas, filtros, acciones y paginación |
+| F-18 | Migrations | https://devdocs.krayincrm.com/2.2/packages/create-migrations.html | Esquema, `loadMigrationsFrom()`, migrate/rollback/status |
+| F-19 | Dashboard Reporting | https://devdocs.krayincrm.com/2.2/digging-deeper/dashboard-reporting.html | Helpers de informes, períodos y alcance de datos por usuario |
+| F-20 | Upgrade Guide | https://devdocs.krayincrm.com/2.2/prologue/upgrade-guide.html | Procedimiento de actualización, backups, APP_KEY, seeders |
 
 ## Fuentes complementarias citadas en la documentación (no analizadas en detalle)
 
@@ -40,3 +45,5 @@ Fecha de consulta: **2026-12-04**. Versión de documentación consultada: **2.2*
 - La API de GitHub devolvió `403` al consultar el árbol de directorios; la estructura de paquetes se infiere de `composer.json` y de la documentación oficial, no de un listado directo del repositorio.
 - El README del repositorio y la documentación 2.2 difieren en requisitos de PHP y motor de BD; no se ha podido determinar cuál corresponde al despliegue auditado.
 - Los certificados y claims del sitio web (ISO 27001, SOC 2, CMMI 3, GDPR) corresponden a **Webkul** como organización; no deben interpretarse como certificación del despliegue concreto sin verificarlo.
+- No se encontró ningún diagrama de arquitectura oficial en las fuentes consultadas. Los cinco diagramas de `assets/diagramas/` son elaboración propia derivada de los textos oficiales y están acompañados de sus fuentes `.dot` editables.
+- La guía de migraciones afirma portabilidad a PostgreSQL y SQLite, pero *Requirements* solo declara soporte oficial para MySQL y MariaDB.

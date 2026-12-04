@@ -1,5 +1,7 @@
 # 01. Stack tecnológico y requisitos
 
+> Diagrama relacionado (elaboración propia): [capas y patrones](assets/diagramas/01_capas_y_patrones.svg).
+
 Fuente: `composer.json` de la rama `master` del repositorio, README del repositorio y páginas *Requirements* / *Architecture Overview* de la documentación 2.2.
 
 ## Pila principal

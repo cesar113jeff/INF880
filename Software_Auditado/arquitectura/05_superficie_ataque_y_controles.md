@@ -1,5 +1,7 @@
 # 05. Superficie de ataque y controles
 
+> Diagrama relacionado (elaboración propia): [superficie de ataque y controles](assets/diagramas/05_superficie_ataque.svg).
+
 Fuente: *Best Security Practices* (DevDocs 2.2), *Access Control List*, *Explore the REST API*, README del repositorio, sitio web oficial. Los controles listados son **recomendaciones del fabricante**, no garantía de estar implementados.
 
 ## 5.1 Controles de autenticación y autorización declarados

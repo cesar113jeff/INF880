@@ -19,6 +19,16 @@ Investigación documental de la arquitectura del software auditado. Todo lo aqu�
 | [04_despliegue_y_configuracion.md](04_despliegue_y_configuracion.md) | Métodos de instalación, document root, variables `.env`, ajustes de PHP, Docker y hosting compartido. |
 | [05_superficie_ataque_y_controles.md](05_superficie_ataque_y_controles.md) | Controles declarados, credenciales por defecto, cabeceras HTTP, registro y puntos a verificar en la auditoría. |
 | [06_fuentes_y_trazabilidad.md](06_fuentes_y_trazabilidad.md) | Fuentes consultadas, fecha de consulta y versión de documentación. |
+| [07_recursos_graficos.md](07_recursos_graficos.md) | Catálogo de imágenes oficiales descargadas y diagramas elaborados para la auditoría. |
+| [08_documentacion_oficial_complementaria.md](08_documentacion_oficial_complementaria.md) | Repository, DataGrid, migraciones, reporting y guía de actualización. |
+
+## Recursos visuales
+
+**No existe un diagrama de arquitectura publicado oficialmente.** Se han descargado 17 recursos oficiales (capturas, logos e ilustraciones) en `assets/imagenes/oficiales/` y se han elaborado 5 diagramas a partir del texto oficial en `assets/diagramas/` (fuentes `.dot` editables + `.svg` y `.png`).
+
+![Capas y patrones de Krayin CRM](assets/diagramas/01_capas_y_patrones.svg)
+
+Véase [07_recursos_graficos.md](07_recursos_graficos.md) para el catálogo completo y las condiciones de uso.
 
 ## Síntesis ejecutiva
 
@@ -32,3 +42,5 @@ La documentación recomienda explícitamente NGINX + PHP-FPM y MySQL 8.0.32+ (o 
 2. Existe una discrepancia de versión entre el README del repositorio (PHP 8.2+) y la documentación 2.2 / `composer.json` (PHP 8.3+, Laravel 12). Tomar como referencia la rama/versión efectivamente desplegada.
 3. La API REST **no viene instalada por defecto**: se añade con `composer require krayin/rest-api`. Confirmar si está presente en el alcance de la auditoría.
 4. Los controles de seguridad publicados son **recomendaciones de hardening del servidor**, no características activadas automáticamente por la aplicación. Comprobar su implementación real (TLS, whitelist IP, 2FA, cabeceras, WAF, logs).
+5. La guía de *Dashboard Reporting* advierte que todo helper que informe sobre registros propios debe aplicar `bouncer()->getAuthorizedUserIds()`; si se omite, un usuario restringido ve cifras globales.
+6. La guía de actualización prohíbe ejecutar `db:seed` sobre una instalación existente y advierte contra `vendor:publish --force`; verificar el procedimiento seguido en el despliegue.

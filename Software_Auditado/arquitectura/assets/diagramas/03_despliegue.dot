@@ -1,0 +1,38 @@
+digraph despliegue {
+  rankdir=LR;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#EAF2F8"];
+
+  inet [label="Internet / usuario\nHTTP(S) :443", fillcolor="#D6EAF8"];
+  waf [label="Firewall / WAF\nwhitelist IP / 2FA / HSTS", fillcolor="#FCF3CF"];
+
+  subgraph cluster_web {
+    label="Servidor web (document root = .../public)";
+    color="#5B8DB8";
+    nginx [label="NGINX + PHP-FPM\n(recomendado) o Apache 2"];
+    idx [label="public/index.php"];
+  }
+
+  subgraph cluster_app {
+    label="Aplicación Laravel";
+    color="#7D8CA3";
+    app [label="Krayin CRM\npackages/Webkul/*"];
+    cache [label="Caché / colas\n(Redis u otro driver)"];
+  }
+
+  subgraph cluster_datos {
+    label="Persistencia y servicios";
+    color="#5B8DB8";
+    db [label="MySQL 8.0.32+\no MariaDB 11.4 LTS+", fillcolor="#D5F5E3"];
+    storage [label="storage/app/public\n(subidas de archivos)"];
+    mail [label="SMTP / IMAP\n(entrada y salida de correo)"];
+    ext [label="Webhooks / integraciones\n(WhatsApp, VoIP, Google)"];
+  }
+
+  inet -> waf -> nginx -> idx -> app;
+  app -> cache;
+  app -> db;
+  app -> storage;
+  app -> mail;
+  app -> ext;
+}
