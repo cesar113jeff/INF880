@@ -50,3 +50,17 @@ Ejemplo de referencia relativa desde esta carpeta:
 - El diagrama **02** apoya la evaluación documental (actividad 3).
 - El diagrama **04** apoya la evaluación de funcionalidad (actividad 4).
 - Las capturas oficiales pueden incorporarse como evidencia documental citando siempre su URL de origen.
+
+## Verificación de fuentes gráficas (2026-12-04)
+
+| Fuente | Estado | Observación |
+| --- | --- | --- |
+| https://devdocs.krayincrm.com/logo.svg | OK | Logotipo del portal, ya descargado |
+| https://raw.githubusercontent.com/krayin/laravel-crm/2.2/packages/Webkul/Admin/src/Resources/assets/images/logo.svg | OK | Logotipo del producto en la rama 2.2 (la rama `2.2` es la coherente con la documentación) |
+| https://raw.githubusercontent.com/krayin/temp-media/master/dashboard.png | OK | Captura usada en el README; ya descargada |
+| https://devdocs.krayincrm.com/assets/img/limiting-error-messages.36e9c79d.jpg | OK | Captura de la guía de seguridad; ya descargada |
+| https://devdocs.krayincrm.com/2.2/packages/blade-components.html | OK | **Corrección:** la guía no incluye iconografía ni SVG de componentes; los SVG presentes son decoración del sitio |
+| https://brandfetch.com/krayincrm.com | 403 y terceros | No es fuente oficial; los activos de marca deben tomarse de `krayincrm.com` o del repositorio |
+| https://krayincrm.com/features/ | 404 | No existe página dedicada; las funcionalidades están en la home, sección *The Functional Core of Krayin* |
+
+El resto de recursos del catálogo (ilustraciones de infraestructura, extensiones y núcleo funcional) proceden de la home oficial `https://krayincrm.com/` y fueron verificados como imágenes antes de descargarse.

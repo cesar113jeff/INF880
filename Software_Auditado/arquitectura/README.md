@@ -39,8 +39,12 @@ La documentación recomienda explícitamente NGINX + PHP-FPM y MySQL 8.0.32+ (o 
 ## Observaciones transversales para la auditoría
 
 1. Las credenciales de administrador `admin@example.com` / `admin123` aparecen repetidamente en la documentación de instalación y Docker. Verificar que no persistan en el despliegue auditado.
-2. Existe una discrepancia de versión entre el README del repositorio (PHP 8.2+) y la documentación 2.2 / `composer.json` (PHP 8.3+, Laravel 12). Tomar como referencia la rama/versión efectivamente desplegada.
-3. La API REST **no viene instalada por defecto**: se añade con `composer require krayin/rest-api`. Confirmar si está presente en el alcance de la auditoría.
+2. La discrepancia de PHP está **entre ramas** (`master` 8.2+ / `2.2` 8.3+), no entre README y documentación. Tomar como referencia la rama/versión efectivamente desplegada.
+3. La API REST **no viene incluida en el core desde 2.2**: es el proyecto separado https://github.com/krayin/rest-api, que requiere Krayin v2.2.6. Confirmar si está presente en el alcance de la auditoría.
 4. Los controles de seguridad publicados son **recomendaciones de hardening del servidor**, no características activadas automáticamente por la aplicación. Comprobar su implementación real (TLS, whitelist IP, 2FA, cabeceras, WAF, logs).
 5. La guía de *Dashboard Reporting* advierte que todo helper que informe sobre registros propios debe aplicar `bouncer()->getAuthorizedUserIds()`; si se omite, un usuario restringido ve cifras globales.
 6. La guía de actualización prohíbe ejecutar `db:seed` sobre una instalación existente y advierte contra `vendor:publish --force`; verificar el procedimiento seguido en el despliegue.
+
+## Estado de verificación
+
+Las fuentes se verificaron el **2026-12-04** contra la rama `2.2` y el repositorio upstream. Las correcciones aplicadas se detallan en [06_fuentes_y_trazabilidad.md](06_fuentes_y_trazabilidad.md): ancla de Docker con guion largo, `packages/helpers.html` inexistente, `/features/` en 404, Brandfetch como fuente de terceros, CVSS solo cualitativo y Agent Skills incluidas en el core. Los hallazgos de calidad pública son: Packagist v2.2.8 con 9 advisories, OpenSSF Scorecard 8/10 y *quality gate* de SonarCloud en verde.

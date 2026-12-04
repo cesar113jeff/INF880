@@ -73,3 +73,21 @@ Advertencias:
 | F-18 | Migrations | https://devdocs.krayincrm.com/2.2/packages/create-migrations.html |
 | F-19 | Dashboard Reporting | https://devdocs.krayincrm.com/2.2/digging-deeper/dashboard-reporting.html |
 | F-20 | Upgrade Guide | https://devdocs.krayincrm.com/2.2/prologue/upgrade-guide.html |
+
+## Recursos adicionales verificados (2026-12-04)
+
+| Recurso | URL | Nota |
+| --- | --- | --- |
+| Portal de documentación | https://devdocs.krayincrm.com/ | Selector con 1.x, 2.0, 2.1, 2.2 y master |
+| Índice de Introduction 2.2 | https://devdocs.krayincrm.com/2.2/introduction/ | — |
+| Contexto para asistentes | https://devdocs.krayincrm.com/llms.txt · https://devdocs.krayincrm.com/llms-full.txt | Ambos 200; índice curado y referencia arquitectónica completa |
+| Instalación guiada por IA | https://devdocs.krayincrm.com/agents.txt · https://devdocs.krayincrm.com/for/agents.html | — |
+| Agent Skills | https://devdocs.krayincrm.com/2.2/introduction/skills.html | En 2.2 vienen **dentro del core**: `AGENTS.md`, `.claude/skills/`, `.cursor/`, `.codex/`, `.kilocode/`, `bin/validate-skills.sh`; skills `crm-package-development` y `pest-testing`. El repo `https://github.com/krayin/agent-skills` corresponde al flujo antiguo |
+| Guía de contribución | https://devdocs.krayincrm.com/2.2/prologue/contribution-guide.html | PSR-12, PSR-4, Pint (`vendor/bin/pint`), selección de ramas |
+| Foro oficial | https://forums.krayincrm.com/ | — |
+| Demo en vivo | https://demo.krayincrm.com/ | — |
+| Sitio de producto | https://krayincrm.com/ | Funcionalidades en la sección *The Functional Core of Krayin*; `/features/` da 404 |
+| Extensión multi-tenant | https://krayincrm.com/extensions/krayin-crm-multi-tenant-saas-extension/ | — |
+| Soporte / seguridad | https://webkul.uvdesk.com/en/ | HelpDesk general de Webkul; canal preferido para vulnerabilidades |
+| Documentación Laravel | https://laravel.com/docs/11.x/eloquent | Referencia base de Eloquent; el proyecto usa Laravel 12, contrastar versiones |
+| API REST | https://github.com/krayin/rest-api | Proyecto separado; requiere Krayin v2.2.6, no incluido en el core 2.2 |

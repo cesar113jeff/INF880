@@ -111,3 +111,31 @@ RewriteRule ^(.*)$ - [R=403,L]
 | V-10 | Extensiones y paquetes de terceros inventariados y actualizados | `composer show`, lista de providers |
 
 **Nota metodológica:** los elementos V-01 a V-10 son comprobaciones derivadas de la documentación; no implican que se hayan ejecutado. Deben ejecutarse y registrarse en las actividades 3 (evaluación documental), 4 (funcionalidad) y 5 (base de datos), con evidencia en `Software_Auditado/evidencias/`.
+
+## Verificación de controles (2026-12-04)
+
+### Validación y rutas como controles
+
+- Form Requests: https://devdocs.krayincrm.com/2.2/packages/validation.html — `authorize()` y `rules()`, usando `$request->validated()`. VeeValidate es solo UX.
+- Rutas y middleware: https://devdocs.krayincrm.com/2.2/packages/routes.html — grupo `['web', 'admin_locale']`, prefijo `config('app.admin_path')`; el middleware `'admin'` debe añadirse explícitamente para exigir autenticación. Comprobar que las rutas sensibles lo tienen.
+
+### Canales de divulgación y calidad del proyecto
+
+- https://devdocs.krayincrm.com/2.2/prologue/contribution-guide.html#security-vulnerabilities — canal preferido: ticket en https://webkul.uvdesk.com/en/ (helpdesk general de Webkul, no exclusivo de Krayin), asunto `[Security] ...`. **Corrección:** la guía no publica un CVSS numérico; el reportante estima `Critical / High / Medium / Low` y el equipo asigna afterward una severidad «estilo CVSS».
+- https://devdocs.krayincrm.com/2.2/prologue/contribution-guide.html#branch-selection — política de ramas para PR; la misma guía exige PSR-12, PSR-4 y formateo con `vendor/bin/pint`.
+- https://packagist.org/packages/krayin/laravel-crm — **9 advisories** de seguridad publicados para el paquete.
+- https://scorecard.dev/viewer/?uri=github.com/krayin/laravel-crm — OpenSSF Scorecard **8/10** (2026-11-30): `Branch-Protection 6`, `CII-Best-Practices 0`, `Vulnerabilities 0` con 14 GHSA detectados. https://sonarcloud.io/summary/new_code?id=krayin_laravel-crm — *quality gate = passed*. No mezclar 9 advisories (Packagist) con 14 GHSA (Scorecard).
+
+### Superficies de entrada adicionales verificadas
+
+- **WebForm**: https://devdocs.krayincrm.com/2.2/architecture/packages.html#webform — formularios embebibles con campos personalizables y subida de archivos.
+- **DataTransfer**: https://devdocs.krayincrm.com/2.2/digging-deeper/data-transfer.html — CSV/XLSX; opción *Process in Queue* (`QUEUE_CONNECTION=database|redis`) o síncrona; modos *Stop on Error* / *Skip Errors* con umbral de errores permitidos; vista previa editable; operaciones Create/Update/Delete; worker con Supervisor en producción. Si se supera el umbral, la corrida falla antes de escribir y genera reporte por fila/regla.
+- **Email inbound**: https://devdocs.krayincrm.com/2.2/digging-deeper/email-inbound-parse.html — dos drivers por `MAIL_RECEIVER_DRIVER`:
+  - `sendgrid`: POST `multipart/form-data` a `/admin/mail/inbound-parse` (requiere MX apuntando a SendGrid). Riesgos: usar HTTPS, verificar origen/API key y responder en **menos de 20 s** para evitar reintentos y duplicados; encolar adjuntos lentos.
+  - `webklex-imap`: sondeo IMAP (p. ej. `imap.gmail.com:993`, SSL, contraseña específica de app; OAuth recomendado en Outlook). Riesgos: credenciales inválidas, certificados y MX mal configurados.
+
+### API REST como superficie separada
+
+https://github.com/krayin/rest-api — proyecto público independiente (rama `master`), con `src/`, `collections/`, `tests/playwright-api` (482 tests / 26 specs) y `CHANGELOG.md`. Requiere Krayin **v2.2.6**, `composer require krayin/rest-api`, `SANCTUM_STATEFUL_DOMAINS`, `L5_SWAGGER_UI_PERSIST_AUTHORIZATION` y `php artisan krayin-rest-api:install`. Confirmado por la guía de actualización: *«krayin/rest-api is no longer bundled — it's a separate package now»*. Si la API entra en el alcance, auditarla como componente separado.
+
+**Nuevas verificaciones sugeridas:** V-11 (Form Requests y `admin` middleware en rutas sensibles), V-12 (endpoint de correo entrante protegido y tiempo de respuesta <20 s), V-13 (advisories/GHSA aplicables a la versión desplegada) y V-14 (si Swagger UI está expuesto sin autenticación).

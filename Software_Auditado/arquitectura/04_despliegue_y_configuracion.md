@@ -90,4 +90,39 @@ Comandos citados en la documentación:
 
 - La arquitectura depende de **servicios externos**: servidor web, PHP-FPM, base de datos, colas, correo (SMTP/IMAP), Redis opcional y extensiones/integraciones (WhatsApp, VoIP, Google, multi-tenant). Cada uno amplía la superficie a auditar.
 - El README anuncia modalidades **Cloud**, **Multi Tenant SaaS** y extensiones de terceros. Si el despliegue auditado utiliza alguna, su modelo de responsabilidad y aislamiento de datos cambia respecto al autoalojamiento.
-- El portal publica un *Security Report* en `https://krayincrm.com/security-report/` y una política de divulgación a `sales@krayincrm.com`.
+- El portal publica un *Security Report* en `https://krayincrm.com/security-report/`. El README indica `sales@krayincrm.com` para vulnerabilidades, pero la *Contribution Guide* 2.2 prefiere un ticket UVdesk (https://webkul.uvdesk.com/en/, asunto `[Security] ...`, producto *Krayin CRM*); ver 05.
+
+## Verificación de configuración (2026-12-04)
+
+### `.env.example` de la rama 2.2
+
+Fuente: https://raw.githubusercontent.com/krayin/laravel-crm/2.2/.env.example — valores por defecto relevantes para la auditoría:
+
+| Variable | Valor por defecto |
+| --- | --- |
+| `APP_ENV` / `APP_DEBUG` | `local` / `true` |
+| `APP_URL` / `APP_TIMEZONE` | `http://localhost` / `Asia/Kolkata` |
+| `LOG_CHANNEL` / `LOG_LEVEL` | `stack` / `debug` |
+| `DB_CONNECTION` / `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` | `mysql` / `127.0.0.1` / `laravel-crm` / `root` |
+| `BROADCAST_DRIVER` / `CACHE_DRIVER` / `QUEUE_CONNECTION` / `SESSION_DRIVER` | `log` / `file` / `sync` / `file` |
+| `SESSION_LIFETIME` | `120` minutos |
+| `MAIL_MAILER` / `MAIL_HOST` / `MAIL_PORT` | `smtp` / `mailhog` / `1025` |
+| `MAIL_RECEIVER_DRIVER` | `sendgrid` |
+| `NOTIFICATION_DRIVER` | `polling` (intervalo 30) |
+
+**No aparecen variables `SANCTUM_*`** en `.env.example` de 2.2: se añaden solo al instalar `krayin/rest-api`. Todos los valores sensibles están vacíos o son placeholders. **Hallazgo a verificar:** `APP_DEBUG=true`, `LOG_LEVEL=debug`, `QUEUE_CONNECTION=sync` y `DB_USERNAME=root` en producción.
+
+### Directorio `config/` de la rama 2.2
+
+23 archivos: `app.php`, `auth.php`, `breadcrumbs.php`, `broadcasting.php`, `cache.php`, `concord.php`, `cors.php`, `database.php`, `filesystems.php`, `hashing.php`, `imap.php`, `krayin-vite.php`, `logging.php`, `mail-receiver.php`, `mail.php`, `notifications.php`, `queue.php`, `repository.php`, `sanctum.php`, `services.php`, `session.php`, `tinker.php` y `view.php`. Fuente: https://github.com/krayin/laravel-crm/tree/2.2/config
+
+### Docker: corrección de la versión citada
+
+La página `/2.0/introduction/docker.html` **existe**, pero en 2.2 Docker está integrado en https://devdocs.krayincrm.com/2.2/introduction/installation.html#method-—-docker (el ancla contiene un guion largo `—`, no `#method-docker`). Citar siempre la de 2.2. Imagen oficial: https://hub.docker.com/r/webkul/krayin
+
+### Otros recursos verificados
+
+- Cloud hosting gestionado: https://krayincrm.com/crm-cloud-hosting
+- Repositorio de la documentación: https://github.com/krayin/krayin-docs
+- API REST como proyecto separado: https://github.com/krayin/rest-api — requiere Krayin **v2.2.6**, añade `L5_SWAGGER_UI_PERSIST_AUTHORIZATION` y expone Swagger en `/public/api/admin/documentation`.
+- Referencia de dependencias que cambian entre versiones: https://devdocs.krayincrm.com/2.2/prologue/upgrade-guide.html#dependency-reference

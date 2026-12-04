@@ -106,3 +106,39 @@ Endpoints de referencia: `GET/POST /api/admin/leads`, `GET/PUT/DELETE /api/admin
 `DataTransfer` importa CSV/XLSX usando el sistema de colas de Laravel, con validación por fila, tolerancia configurable a errores, opciones de delimitador y vista previa editable antes de finalizar.
 
 **Punto a verificar:** configuración del driver de colas, worker, permisos y manejo de archivos temporales en el despliegue.
+
+## Verificación de capas (2026-12-04)
+
+### Patrón Concord de tres partes
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/create-models.html
+
+- **Contract**: interfaz en `Contracts/Example.php`, intencionalmente vacía; es lo que consumen los repositorios (`model()` devuelve el contrato).
+- **Model**: Eloquent en `Models/Example.php`, `implements ExampleContract`, con `$fillable`.
+- **Proxy**: `ExampleProxy extends Konekt\Concord\Proxies\ModelProxy`.
+- Registro: `ModuleServiceProvider extends Konekt\Concord\BaseModuleServiceProvider` con `protected $models = [\Webkul\Example\Models\Example::class]`, añadido al array `modules` de `config/concord.php`. Concord enlaza `Contracts\Example` → `Models\Example`.
+- Generador: `php artisan package:make-model Example Webkul/Example`; verificación con `app(\Webkul\Example\Contracts\Example::class)` en Tinker.
+
+### Controladores finos
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/controllers.html — base `Controller.php` con `AuthorizesRequests`, `DispatchesJobs` y `ValidatesRequests`; inyección mediante *constructor property promotion* (`__construct(protected ExampleRepository $exampleRepository) {}`). Métodos `index/show/store/update/destroy` usan `all()`, `findOrFail()`, `create()`, `update()` y `delete()`. Regla documentada: si el controlador supera 20–30 líneas, bajar lógica al repositorio o subir la validación al Form Request.
+
+### Validación de entrada
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/validation.html — tres opciones: `$request->validate()`, facade `Validator` y **Form Requests** (recomendado), con `authorize(): bool` y `rules(): array`; el controlador debe usar `$request->validated()` y no `$request->all()`. La validación cliente con VeeValidate (`v-validate`) es **solo UX** y nunca sustituye a la del servidor.
+
+### Rutas
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/routes.html — archivo `Routes/routes.php`, grupo con middleware `['web', 'admin_locale']`, prefijo `config('app.admin_path')`, nombres `admin.examples.*`, carga con `loadRoutesFrom()` en `boot()`. Para exigir autenticación hay que añadir el middleware `'admin'`. Verificación: `php artisan route:list --path=examples`.
+
+### Helper `core()`
+
+**Corrección:** la URL `https://devdocs.krayincrm.com/2.2/packages/helpers.html` no existe; la página correcta es https://devdocs.krayincrm.com/2.2/digging-deeper/helpers.html. Documenta `core()`, que envuelve `Webkul\Core\Core`: `timezones()`, `locales()`, `countries()`, `country_name()`, `states()`, `state_name()`, `findStateByCountryCode()`, `currencySymbol()`, `formatBasePrice()`, `formatDate()`, `getConfigField()`, `getConfigData()` y `getSingletonInstance()`. Si falla, revisar `CoreServiceProvider` en `bootstrap/providers.php`.
+
+### Componentes Blade
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/blade-components.html — 18 componentes bajo el namespace `admin::`: accordion, activities, attachment, avatar, button, datagrid, drawer, dropdown, flat-picker, inline-editable, lookup, media, modal, shimmer, table, tag, tinymce y tree. **No incluye componentes de iconos/SVG**; los SVG visibles en la página son decoración del sitio de documentación.
+
+### Dependencia externa del patrón
+
+Repositorio Prettus: https://github.com/prettus/l5-repository — la documentación de Krayin remite aquí para el listado completo de métodos de repositorio.

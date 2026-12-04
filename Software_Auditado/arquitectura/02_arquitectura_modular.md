@@ -68,3 +68,51 @@ Según la guía *Getting Started* y el `composer.json`:
 - Tras cambios: `composer dump-autoload`, `php artisan optimize`, `vendor:publish` y, si aplica, `php artisan optimize:clear`.
 
 **Observación para la auditoría:** el modelo de paquetes permite que código de terceros (extensiones) se cargue con privilegios de aplicación. Conviene inventariar paquetes instalados, extensiones y providers registrados en el despliegue real, y verificar su procedencia y actualizaciones.
+
+## Modelo mental por capas (verificado)
+
+Fuente: https://devdocs.krayincrm.com/2.2/architecture/#mental-model — el ancla `#mental-model` existe y la tabla oficial usa estos nombres exactos:
+
+| Capa | Responsabilidad documentada | Ubicación |
+| --- | --- | --- |
+| **Routing** | Rutas Laravel por paquete, prefijo `config('app.admin_url')` | `packages/Webkul/<Name>/src/Routes/admin-routes.php` |
+| **Controllers** | Finos; inyectan repositorio; devuelven vista o DataGrid | `Http/Controllers/Admin/` |
+| **Data access** | Prettus (`Webkul\Core\Eloquent\Repository`); *"never raw queries in controllers"* | `src/Repositories/` |
+| **Models** | Concord de tres partes: Contract + Eloquent + Proxy | `Contracts/`, `Models/` |
+| **UI** | `<x-admin::layouts>`, `<x-admin::datagrid>` | `Resources/views/` |
+| **Side effects** | `Event::dispatch('<entity>.<action>.{before,after}')`; listeners | `Providers/EventServiceProvider.php` |
+
+Índice de arquitectura: https://devdocs.krayincrm.com/2.2/architecture/ · catálogo de paquetes: https://devdocs.krayincrm.com/2.2/architecture/packages.html
+
+## Layout estándar de paquete (verificado)
+
+Fuente: https://devdocs.krayincrm.com/2.2/packages/#standard-package-layout — el ancla existe.
+
+```text
+packages/Webkul/Example/src/
+├── Config/{acl.php, admin-menu.php, system.php}
+├── Console/Commands
+├── Contracts/Example.php
+├── Database/{Migrations/..., Seeders}
+├── DataGrids/Admin/ExampleDataGrid.php
+├── Events
+├── Http/{Controllers/Admin/ExampleController.php, Middleware, Requests/ExampleRequest.php}
+├── Listeners
+├── Mail
+├── Models/{Example.php, ExampleProxy.php}
+├── Providers/{ExampleServiceProvider.php, ModuleServiceProvider.php, EventServiceProvider.php}
+├── Repositories/ExampleRepository.php
+├── Routes/admin-routes.php
+└── Resources/{assets, lang/en/app.php, views/admin/examples, views/components}
+```
+
+## Inconsistencias internas detectadas en la documentación oficial
+
+- La tabla *Mental model* usa `config('app.admin_url')`, pero la guía *Routes* usa `config('app.admin_path')`.
+- El layout estándar indica `Routes/admin-routes.php` y `Http/Controllers/Admin/`, mientras las guías de routes/controllers usan `Routes/routes.php` y `Http/Controllers/Example/`.
+
+**Punto a verificar:** el prefijo real de administración y la estructura de rutas/controladores del despliegue; no asumir literalmente ninguna de las dos convenciones.
+
+## Sobrescritura de componentes sin tocar el núcleo
+
+Fuente: https://devdocs.krayincrm.com/2.2/digging-deeper/override-a-layout.html — complementa el modelo de paquetes con el mecanismo de *override* de layouts/vistas.
